@@ -1,0 +1,16 @@
+plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
+android {
+    namespace = "id.duldigital.dulcamproai"
+    compileSdk = 35
+    defaultConfig { applicationId = "id.duldigital.dulcamproai"; minSdk = 29; targetSdk = 35; versionCode = 1; versionName = "0.1.0" }
+}
+dependencies {
+    val camerax = "1.4.2"
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.activity:activity-ktx:1.10.0")
+    implementation("androidx.camera:camera-core:$camerax")
+    implementation("androidx.camera:camera-camera2:$camerax")
+    implementation("androidx.camera:camera-lifecycle:$camerax")
+    implementation("androidx.camera:camera-view:$camerax")
+    implementation("androidx.camera:camera-video:$camerax")
+}
