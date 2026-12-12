@@ -261,7 +261,7 @@ class MainActivity : ComponentActivity() {
     private fun setMode(video: Boolean) {
         videoMode = video
         shutter.text = if (video) "●" else "●"
-        status.text = if (video) "VIDEO • ${quality.name} • SIAP REKAM" else "FOTO • KUALITAS MAKSIMAL"
+        status.text = if (video) "VIDEO • ${quality.toString()} • SIAP REKAM" else "FOTO • KUALITAS MAKSIMAL"
     }
 
     private fun capturePhoto() {
@@ -343,7 +343,7 @@ class MainActivity : ComponentActivity() {
                 if (which < 3) startCamera()
                 status.text = when (which) {
                     3 -> if (trackingOn) "FOKUS MANUAL LOCK AKTIF" else "AUTOFOCUS OTOMATIS"
-                    else -> "KUALITAS VIDEO: ${quality.name} • ADAPTIF"
+                    else -> "KUALITAS VIDEO: ${quality.toString()} • ADAPTIF"
                 }
             }
             .setNegativeButton("Tutup", null)
