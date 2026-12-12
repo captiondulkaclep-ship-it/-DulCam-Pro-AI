@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
     private var filterIndex = 0
     private val filters = listOf("NATURAL", "CINEMATIC", "WARM", "COOL", "TEAL", "MONO")
     private val filterColors = intArrayOf(Color.TRANSPARENT, 0x16000000, 0x18FF9B45, 0x182A8FFF, 0x1830A99A, 0x26000000)
-    private val mainExecutor: Executor by lazy { ContextCompat.getMainExecutor(this) }
+    private val cameraExecutor: Executor by lazy { ContextCompat.getMainExecutor(this) }
 
     private val permissionRequest = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         if (hasCameraPermission()) startCamera() else {
@@ -231,7 +231,7 @@ class MainActivity : ComponentActivity() {
                 status.text = "Kamera tidak tersedia pada mode ini"
                 Toast.makeText(this, "Tidak dapat membuka kamera: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
             }
-        }, mainExecutor)
+        }, cameraExecutor)
     }
 
     private fun focusAt(x: Float, y: Float) {
@@ -273,7 +273,7 @@ class MainActivity : ComponentActivity() {
         }
         capture.takePicture(
             ImageCapture.OutputFileOptions.Builder(contentResolver, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values).build(),
-            mainExecutor,
+            cameraExecutor,
             object : ImageCapture.OnImageSavedCallback {
                 override fun onImageSaved(result: ImageCapture.OutputFileResults) {
                     Toast.makeText(this@MainActivity, "Foto tersimpan di Pictures/DulCamProAI", Toast.LENGTH_SHORT).show()
@@ -304,7 +304,7 @@ class MainActivity : ComponentActivity() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
             pending = pending.withAudioEnabled()
         }
-        recording = pending.start(mainExecutor) { event ->
+        recording = pending.start(cameraExecutor) { event ->
             when (event) {
                 is VideoRecordEvent.Start -> { shutter.text = "■"; status.text = "SEDANG MEREKAM" }
                 is VideoRecordEvent.Finalize -> {
